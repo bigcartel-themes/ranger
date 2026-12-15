@@ -1661,7 +1661,7 @@
     },
     {
       "variable": "navigation_subscribe_tr_text",
-      "label": "'Subscribe'",
+      "label": "'Memberships'",
       "section": "translations",
       "sub_section": "navigation",
       "type": "text",
