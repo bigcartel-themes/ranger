@@ -461,21 +461,23 @@
             </ul>
           </nav>
 
-          <nav class="mobile-navigation__custom-pages" aria-label="Pages">
-            <ul class="mobile-navigation__links">
-              {% if theme.nav_page_display == "all" or theme.nav_page_display == "pages_only" %}
-                {% for custom_page in pages.custom_pages limit: theme.nav_items %}
-                  <li>{{ custom_page | link_to }}</li>
-                {% endfor %}
-              {% endif %}
-              {% if theme.nav_page_display == "all" or theme.nav_page_display == "contact_only" %}
-                <li><a href="/contact">{{ t['navigation.contact'] }}</a></li>
-              {% endif %}
-              {% if store.website != blank %}
-                <li><a href="{{ store.website }}">{{ t['navigation.back_to_site'] }}</a></li>
-              {% endif %}
-            </ul>
-          </nav>
+          {% if show_more_menu or theme.nav_page_display == "all" or store.website != blank %}
+            <nav class="mobile-navigation__custom-pages" aria-label="Pages">
+              <ul class="mobile-navigation__links">
+                {% if theme.nav_page_display == "all" or theme.nav_page_display == "pages_only" %}
+                  {% for custom_page in pages.custom_pages limit: theme.nav_items %}
+                    <li>{{ custom_page | link_to }}</li>
+                  {% endfor %}
+                {% endif %}
+                {% if theme.nav_page_display == "all" or theme.nav_page_display == "contact_only" %}
+                  <li><a href="/contact">{{ t['navigation.contact'] }}</a></li>
+                {% endif %}
+                {% if store.website != blank %}
+                  <li><a href="{{ store.website }}">{{ t['navigation.back_to_site'] }}</a></li>
+                {% endif %}
+              </ul>
+            </nav>
+          {% endif %}
 
           {% if theme.instagram_url != blank
             or theme.tiktok_url != blank
